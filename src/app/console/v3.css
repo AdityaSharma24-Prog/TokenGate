@@ -1,0 +1,370 @@
+.tg {
+  --surface: #10101c;
+  --base: #06060d;
+  --panel: #171724;
+  --line: #2a293c;
+  background:
+    radial-gradient(ellipse at 76% 0, var(--tint), transparent 42%), var(--base);
+  font-size: 14px;
+}
+.tg[data-theme="Ocean"] {
+  --surface: #081825;
+  --base: #04111c;
+  --panel: #10283c;
+  --line: #244864;
+}
+.tg[data-theme="Carbon"] {
+  --surface: #131313;
+  --base: #060606;
+  --panel: #202020;
+  --line: #393939;
+}
+.tg[data-theme="Nebula"] {
+  --surface: #191029;
+  --base: #10081d;
+  --panel: #28163c;
+  --line: #4b3268;
+}
+.tg[data-theme="High contrast"] {
+  --surface: black;
+  --base: black;
+  --panel: #101010;
+  --line: #c7c7d2;
+}
+.tg[data-theme="High contrast"] :is(p, span, a, small) {
+  color: white;
+}
+.tg .bar,
+.tg aside {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(19px);
+}
+.tg aside {
+  padding: 16px 12px 60px;
+}
+.tg aside .identity {
+  margin-bottom: 16px;
+}
+.tg aside .quickV {
+  background: var(--tint);
+  color: var(--v);
+  border: 1px solid color-mix(in srgb, var(--v) 30%, transparent);
+}
+.tg aside button.groupTrigger {
+  margin: 15px 0 1px;
+  width: 100%;
+  justify-content: space-between;
+  color: #afacc7;
+  font:
+    10px "Geist Mono Variable",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  background: transparent;
+  border: 0;
+  min-height: 30px;
+}
+.tg .groupTrigger svg.lucide {
+  width: 14px;
+}
+.tg .groupTrigger[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+.tg .closedV {
+  display: none;
+}
+.tg .navV {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.tg .navV a {
+  flex: 1;
+  min-width: 0;
+  gap: 9px;
+  font-size: 13px;
+}
+.tg .navV a strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tg .navV .starV {
+  padding: 4px;
+  opacity: 0;
+  background: none;
+  border: none;
+  min-height: 28px;
+  min-width: 24px;
+  color: var(--v);
+}
+.tg .navV:hover .starV,
+.tg .navV .starV:focus-visible,
+.tg .navV .starV[aria-pressed="true"] {
+  opacity: 1;
+}
+.tg .navV .starV svg {
+  width: 13px;
+}
+.tg .starV[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.tg .groupV > div:not(.closedV) {
+  animation: tgEnter 0.22s both;
+}
+.tg article {
+  background: linear-gradient(115deg, var(--panel), var(--surface) 82%);
+  border-color: var(--line);
+}
+.tg :is(select, button, input, textarea) {
+  background-color: var(--panel);
+  border-color: var(--line);
+}
+.tg .tile {
+  background:
+    radial-gradient(ellipse at 90% 5%, var(--tint), transparent 80%),
+    var(--surface);
+}
+.tg .overV {
+  display: block;
+  color: var(--v);
+  margin-bottom: 7px;
+  letter-spacing: 1.8px;
+}
+.tg .desk main {
+  padding-top: 24px;
+}
+.tg .desk h1 {
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.tg .tileset {
+  margin-top: 22px;
+}
+.tg .tile:nth-child(2) {
+  animation-delay: 60ms;
+}
+.tg .tile:nth-child(3) {
+  animation-delay: 120ms;
+}
+.tg .tile:nth-child(4) {
+  animation-delay: 180ms;
+}
+.tg .tile:nth-child(5) {
+  animation-delay: 240ms;
+}
+.tg .tile:hover {
+  box-shadow: inset 0 0 36px var(--tint);
+}
+.tg .tile svg.lucide {
+  width: 26px;
+  height: 26px;
+  background: var(--tint);
+  padding: 5px;
+  border-radius: 7px;
+}
+.tg .tile strong {
+  font-variant-numeric: tabular-nums;
+}
+.tg .line button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--v);
+  border-color: var(--v);
+}
+.tg .waveV {
+  height: 178px;
+  width: 100%;
+  display: block;
+  cursor: crosshair;
+  overflow: visible;
+}
+.tg .waveV rect {
+  animation: barRise 0.65s ease-out both;
+  transform-origin: bottom;
+  transform-box: fill-box;
+}
+.tg .timelineV:fullscreen {
+  padding: 5vw;
+  overflow: auto;
+}
+.tg .timelineV:fullscreen svg.waveV {
+  height: 52vh;
+}
+.tg .bigV {
+  font:
+    600 25px "Geist Mono Variable",
+    monospace;
+  margin-top: 5px;
+}
+.tg .timelineV .line {
+  margin: 0 0 12px;
+}
+.tg .timelineV button {
+  min-height: 31px;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.tg .timelineV p,
+.tg .timelineV label,
+.tg .timelineV span {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+.tg .timelineV .tools {
+  gap: 5px;
+}
+.tg .ringV {
+  width: min(190px, 90%);
+  aspect-ratio: 1;
+  margin: 23px auto 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  animation: tgEnter 0.7s;
+  box-shadow: 0 0 40px var(--tint);
+}
+.tg .ringV > div {
+  width: 83%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.tg .ringV strong {
+  font:
+    600 34px "Geist Mono Variable",
+    monospace;
+}
+.tg .mixV .line {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.tg .mixV .line i {
+  display: inline-block;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+}
+.tg .mixV a {
+  color: var(--v);
+}
+.tg .tabGroup {
+  display: flex;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.tg .tabGroup button {
+  border-radius: 0 9px 9px 0;
+}
+.tg .tabGroup button:first-child {
+  border-radius: 9px 0 0 9px;
+}
+.tg .tabV input {
+  width: 155px;
+  border-color: var(--v);
+  font-weight: 600;
+}
+.tg .tools form button,
+.tg form.tools button {
+  width: auto;
+  margin: 0;
+}
+.tg .ambient:after {
+  background-size: 42px 42px;
+}
+.tg[data-power="Cinematic"] .ambient:after {
+  animation: tgGrid 24s linear infinite;
+}
+.tg .run {
+  position: relative;
+  overflow: hidden;
+}
+.tg .run:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 25%, #fff8, transparent 75%);
+  translate: -110% 0;
+  transition: translate 0.6s;
+  pointer-events: none;
+}
+.tg .run:hover:after {
+  translate: 110% 0;
+}
+@keyframes barRise {
+  from {
+    transform: scaleY(0.02);
+  }
+}
+@keyframes tgGrid {
+  to {
+    background-position: 42px 42px;
+  }
+}
+@media (min-width: 901px) {
+  .tg.fold aside .closedV {
+    display: block;
+  }
+  .tg.fold aside :is(.groupTrigger, .starV) {
+    display: none;
+  }
+  .tg.fold .navV a {
+    justify-content: center;
+  }
+}
+@media (pointer: coarse) {
+  .tg .navV .starV {
+    opacity: 0.9;
+    min-height: 44px;
+  }
+}
+@media (max-width: 720px) {
+  .tg .timelineV button {
+    min-height: 44px;
+  }
+  .tg .timelineV .line.tools {
+    gap: 4px;
+  }
+  .tg .waveV {
+    height: 140px;
+  }
+  .tg select {
+    max-width: 100%;
+  }
+  .tg .ringV {
+    width: 150px;
+  }
+  .tg .tile svg.lucide {
+    width: 20px;
+    height: 20px;
+    padding: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg[data-power] *,
+  .tg[data-power] *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.tg .ruleV {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--surface);
+}
+.tg .ruleV input[aria-invalid="true"] {
+  border-color: #fb7185;
+}
+.tg .ruleV > svg {
+  cursor: grab;
+}
+.tg .ruleV input[type="checkbox"] {
+  width: 18px;
+}
+.tg dialog button {
+  max-width: 100%;
+}

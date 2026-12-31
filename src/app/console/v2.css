@@ -1,0 +1,354 @@
+.tg {
+  --rail: var(--side);
+  --tint: color-mix(in srgb, var(--v) 13%, transparent);
+  isolation: isolate;
+}
+.tg .ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 80% 10%, var(--tint), transparent 53%),
+    radial-gradient(ellipse at 20% 90%, #3352ad18, transparent 40%);
+  animation: tgAir 16s alternate infinite ease-in-out;
+}
+.tg .ambient:after,
+.tg .engineV:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#babaff09 1px, transparent 1px),
+    linear-gradient(90deg, #babaff09 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at 72% 50%, black, transparent 75%);
+}
+.tg aside {
+  background: linear-gradient(155deg, var(--tint), transparent 22%), #0a0a14;
+  box-shadow: 6px 0 48px #0002;
+  scrollbar-color: #36334d transparent;
+}
+.tg aside .identity svg {
+  filter: drop-shadow(0 0 10px var(--v));
+  transition: filter 0.3s;
+}
+.tg aside a:hover svg {
+  filter: drop-shadow(0 0 5px var(--v));
+}
+.tg aside a {
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.tg aside a[aria-current] {
+  background: linear-gradient(90deg, var(--tint), #ffffff06);
+  outline: 1px solid var(--tint);
+}
+.tg .bar {
+  border-color: #ffffff12;
+}
+.tg .sync:before,
+.tg .dot {
+  content: "";
+  display: inline-block;
+  background: var(--v);
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  margin-right: 9px;
+  animation: tgBeacon 2.6s infinite;
+}
+.tg .dot {
+  background: #ffac71;
+  margin-left: -10px;
+}
+.tg .sync {
+  font-size: 12px;
+}
+.tg .tile {
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 18px;
+  font-size: 13px;
+  overflow: hidden;
+}
+.tg .tile svg.lucide {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+.tg .tile strong,
+.tg .sparkV,
+.tg .baselineV {
+  grid-column: 1/-1;
+}
+.tg .tile strong {
+  font-size: clamp(17px, 1.65vw, 28px);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+}
+.tg .tile:nth-child(3n) {
+  color: #89dfd4;
+}
+.tg .tile:nth-child(4n) {
+  color: #96dfff;
+}
+.tg .tile .sparkV,
+.tg .tile .baselineV {
+  height: 34px;
+  width: 100%;
+  margin: 0;
+  color: var(--v);
+}
+.tg .baselineV {
+  background: linear-gradient(
+    transparent 49%,
+    var(--tint) 49% 52%,
+    transparent 52%
+  );
+}
+.tg .tile:hover {
+  box-shadow: 0 0 22px var(--tint);
+}
+.tg .engineV {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 77% 51%, #30235299, transparent 54%),
+    linear-gradient(115deg, #171622, #0c0b18);
+  padding: 18px 28px;
+}
+.tg .engineV:fullscreen {
+  display: grid;
+  align-content: center;
+  overflow: auto;
+}
+.tg .engineV > .line {
+  margin: 0;
+}
+.tg .engineLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+  position: relative;
+}
+.tg .engineLayout > div {
+  min-width: 0;
+}
+.tg .engineLayout h2 {
+  font-size: clamp(22px, 2vw, 32px);
+  letter-spacing: -0.04em;
+}
+.tg .signalName {
+  font:
+    600 32px "Space Grotesk Variable",
+    sans-serif;
+  color: var(--v);
+}
+.tg .stageV {
+  text-align: center;
+}
+.tg .stageV canvas {
+  display: block;
+  margin: auto;
+  width: min(100%, 340px);
+  aspect-ratio: 1/0.87;
+  cursor: grab;
+  touch-action: pan-y;
+  mask-image: radial-gradient(ellipse, black 46%, transparent 72%);
+}
+.tg .engineV:fullscreen canvas {
+  width: min(100%, 68vh);
+}
+.tg .stageV span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+.tg .filterV {
+  margin: 8px 0;
+}
+.tg .filterV summary {
+  font-size: 13px;
+}
+.tg .tabV {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tg .tabV strong {
+  color: var(--v);
+  padding: 10px;
+  border-bottom: 2px solid var(--v);
+}
+.tg .run {
+  background-size: 200% 100%;
+  background-image: linear-gradient(105deg, var(--v), #eee4ff, var(--v));
+  transition: background-position 0.4s;
+}
+.tg .run:hover {
+  background-position: 100% 0;
+  color: #110e21;
+}
+.tg dialog button {
+  margin-block: 6px;
+}
+.tg .inspector[open] {
+  animation: tgSlide 0.28s ease-out;
+}
+.tg .dock {
+  display: none;
+}
+.tg button:active {
+  box-shadow: inset 0 0 14px #0005;
+}
+.tg [role="status"]:not(:empty) {
+  color: var(--v);
+}
+.tg[data-power="Eco"] .ambient,
+.tg[data-power="Eco"] .sync:before,
+.tg.quiet .sync:before {
+  animation: none;
+}
+@keyframes tgAir {
+  to {
+    opacity: 0.55;
+    transform: translateY(-3%);
+  }
+}
+@keyframes tgBeacon {
+  50% {
+    box-shadow:
+      0 0 0 6px var(--tint),
+      0 0 12px var(--v);
+  }
+}
+@keyframes tgSlide {
+  from {
+    transform: translateX(100%);
+  }
+}
+@media (max-width: 1150px) {
+  .tg .crumb {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .tg.shown aside {
+    animation: tgEnter 0.2s;
+  }
+  .tg .dock {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 6;
+    justify-content: space-evenly;
+    border-top: 1px solid var(--line);
+    background: #10101bf7;
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  }
+  .tg .dock :is(a, button) {
+    font-size: 11px;
+    color: #c9c6d9;
+    background: none;
+    border: none;
+    padding: 4px;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .tg .dock a[aria-current] {
+    color: var(--v);
+  }
+  .tg main {
+    padding-bottom: 110px;
+  }
+}
+@media (max-width: 720px) {
+  .tg .engineLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tg .engineV {
+    padding: 16px;
+  }
+  .tg .stageV canvas {
+    max-width: 248px;
+  }
+  .tg .tile {
+    padding: 12px;
+  }
+  .tg .tile strong {
+    font-size: 16px;
+  }
+  .tg .engineV button {
+    min-width: 44px;
+  }
+  .tg .bar {
+    flex-wrap: wrap;
+  }
+  .tg .engineV small {
+    letter-spacing: 1px;
+  }
+  .tg .line {
+    min-width: 0;
+  }
+  .tg .line span {
+    overflow-wrap: anywhere;
+  }
+  .tg .scroll table,
+  .tg .scroll tbody,
+  .tg .scroll tr {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .tg .scroll thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+  .tg .scroll tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .tg .scroll td {
+    padding: 6px;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .tg .scroll td:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .tg .scroll td:nth-child(5):after {
+    content: " tokens";
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg *,
+  .tg *:before,
+  .tg *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.tg.quiet *,
+.tg.quiet *:before {
+  animation: none !important;
+}
+@media print {
+  .tg .dock,
+  .tg .engineV,
+  .tg .ambient {
+    display: none;
+  }
+}

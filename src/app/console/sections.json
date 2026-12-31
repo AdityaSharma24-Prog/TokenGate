@@ -1,0 +1,41 @@
+{
+  "Workspace": [
+    "dashboard",
+    "onboarding",
+    "settings"
+  ],
+  "Prompt studio": [
+    "playground",
+    "compare",
+    "evaluations",
+    "prompts",
+    "sessions"
+  ],
+  "Monitoring": [
+    "traffic",
+    "logs",
+    "traces",
+    "alerts",
+    "activity",
+    "status"
+  ],
+  "Analytics": [
+    "analytics",
+    "usage",
+    "costs",
+    "reports",
+    "assistant"
+  ],
+  "Gateway": [
+    "routing",
+    "cache",
+    "models",
+    "providers",
+    "keys",
+    "integrations"
+  ],
+  "Resources": [
+    "help",
+    "changelog"
+  ]
+}
